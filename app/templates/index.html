@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniURL</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>MiniURL</h1>
+        <p class="muted">Local Dockerized URL shortener (FastAPI + SQLite)</p>
+
+        <form method="post" action="/shorten" class="card">
+            <label>
+                Long URL
+                <input name="original_url" type="text" placeholder="https://google.com" required />
+            </label>
+
+            <label>
+                Expiry (days) <span class="muted">optional</span>
+                <input name="expires_in_days" type="number" min="1" placeholder="e.g. 7" />
+            </label>
+
+            <button type="submit">Shorten</button>
+        </form>
+
+        {% if result %}
+        <section class="card">
+            <h2>Your short URL</h2>
+            <p><a href="{{ result.short_url }}" target="_blank" rel="noreferrer">{{ result.short_url }}</a></p>
+            <p class="muted">Short code: <strong>{{ result.short_code }}</strong></p>
+
+            {% if result.qr_url %}
+            <img class="qr" src="{{ result.qr_url }}" alt="QR code" />
+            {% endif %}
+
+            <p><a href="/stats/{{ result.short_code }}">View stats</a></p>
+        </section>
+        {% endif %}
+
+        {% if error %}
+        <section class="card error">
+            <strong>Error:</strong> {{ error }}
+        </section>
+        {% endif %}
+    </main>
+</body>
+
+</html>

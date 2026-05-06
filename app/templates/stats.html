@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniURL Stats</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <p><a href="/">← Back</a></p>
+
+        <h1>Stats</h1>
+
+        <section class="card">
+            <p><strong>Short URL:</strong> <a href="{{ short_url }}" target="_blank" rel="noreferrer">{{ short_url
+                    }}</a></p>
+            <p><strong>Original URL:</strong> <a href="{{ url.original_url }}" target="_blank" rel="noreferrer">{{
+                    url.original_url }}</a></p>
+            <p><strong>Clicks:</strong> {{ url.clicks }}</p>
+            <p><strong>Created:</strong> {{ url.created_at }}</p>
+            <p><strong>Expires:</strong> {{ url.expires_at if url.expires_at else "Never" }}</p>
+
+            {% if qr_url %}
+            <img class="qr" src="{{ qr_url }}" alt="QR code" />
+            {% endif %}
+        </section>
+    </main>
+</body>
+
+</html>
